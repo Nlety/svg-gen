@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG图标库 - 彩色简约线条风</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>SVG图标库</h1>
+            <p>彩色、简约、线条风格的日常生活用品图标</p>
+            <div class="search-box">
+                <input type="text" id="search" placeholder="搜索图标...">
+                <select id="category">
+                    <option value="all">所有分类</option>
+                    <option value="kitchen">厨房用品</option>
+                    <option value="bathroom">卫浴用品</option>
+                    <option value="furniture">家具</option>
+                    <option value="electronics">电子设备</option>
+                    <option value="stationery">文具</option>
+                    <option value="app">APP/UI</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="icons-grid" id="icons-container">
+                <!-- SVG图标将由JavaScript动态生成 -->
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="icon-modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="svg-preview" id="modal-preview"></div>
+                <div class="action-buttons">
+                    <button id="download-svg"><i class="fas fa-download"></i> 下载SVG</button>
+                    <button id="copy-svg-code"><i class="fas fa-code"></i> 复制代码</button>
+                </div>
+                <div class="code-container">
+                    <pre><code id="svg-code"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 SVG图标库 - 设计简约而精美的SVG图标</p>
+        </div>
+    </footer>
+
+    <script src="js/svg-generator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
