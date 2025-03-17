@@ -6,6 +6,9 @@
     <title>SVG图标库 - 彩色简约线条风</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 添加JSZip库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 </head>
 <body>
     <header>
@@ -29,8 +32,59 @@
 
     <main>
         <div class="container">
+            <!-- 添加批量操作工具栏 -->
+            <div class="batch-toolbar" id="batch-toolbar">
+                <div class="selection-info">
+                    <span id="selection-count">0</span> 个图标已选择
+                </div>
+                <div class="batch-actions">
+                    <button id="select-all-btn"><i class="fas fa-check-square"></i> 全选</button>
+                    <button id="deselect-all-btn" disabled><i class="fas fa-square"></i> 取消全选</button>
+                    <div class="batch-download-group">
+                        <button id="batch-download-btn" disabled><i class="fas fa-download"></i> 批量下载</button>
+                        <div class="batch-download-dropdown" id="batch-download-dropdown">
+                            <a href="#" id="download-selected-svg">下载选中SVG</a>
+                            <a href="#" id="download-selected-iconfont">下载iconfont兼容版</a>
+                            <a href="#" id="download-selected-png">下载选中PNG</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <div class="icons-grid" id="icons-container">
                 <!-- SVG图标将由JavaScript动态生成 -->
+            </div>
+            
+            <!-- 添加批量PNG设置对话框 -->
+            <div id="batch-png-modal" class="modal">
+                <div class="modal-content compact-modal">
+                    <span class="close" id="batch-png-close">&times;</span>
+                    <h2>批量导出PNG设置</h2>
+                    <div class="batch-settings">
+                        <div class="setting-group">
+                            <label for="batch-png-size">选择PNG尺寸:</label>
+                            <select id="batch-png-size">
+                                <option value="16">16 x 16px</option>
+                                <option value="32">32 x 32px</option>
+                                <option value="48">48 x 48px</option>
+                                <option value="64">64 x 64px</option>
+                                <option value="128" selected>128 x 128px</option>
+                                <option value="256">256 x 256px</option>
+                                <option value="512">512 x 512px</option>
+                            </select>
+                        </div>
+                        <div class="progress-container" id="batch-progress-container" style="display:none;">
+                            <div class="progress-bar">
+                                <div class="progress" id="batch-progress"></div>
+                            </div>
+                            <div class="progress-text" id="batch-progress-text">处理中... 0%</div>
+                        </div>
+                        <div class="modal-buttons">
+                            <button id="start-batch-download" class="primary-btn">开始下载</button>
+                            <button id="cancel-batch-download" class="secondary-btn">取消</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -40,12 +94,50 @@
             <span class="close">&times;</span>
             <div class="modal-body">
                 <div class="svg-preview" id="modal-preview"></div>
-                <div class="action-buttons">
-                    <button id="download-svg"><i class="fas fa-download"></i> 下载SVG</button>
-                    <button id="copy-svg-code"><i class="fas fa-code"></i> 复制代码</button>
-                </div>
-                <div class="code-container">
-                    <pre><code id="svg-code"></code></pre>
+                
+                <div class="tab-container">
+                    <div class="tabs">
+                        <div class="tab active" data-tab="svg-tab">SVG矢量</div>
+                        <div class="tab" data-tab="png-tab">PNG图像</div>
+                    </div>
+                    
+                    <div id="svg-tab" class="tab-content active">
+                        <div class="action-buttons">
+                            <button id="download-svg"><i class="fas fa-download"></i> 下载SVG</button>
+                            <button id="download-iconfont-svg"><i class="fab fa-font-awesome"></i> iconfont版</button>
+                            <button id="copy-svg-code"><i class="fas fa-code"></i> 复制代码</button>
+                        </div>
+                        <div class="svg-compatibility-note">
+                            <p><i class="fas fa-info-circle"></i> iconfont版SVG经过特殊优化，符合导入规范，防止变形和信息丢失</p>
+                        </div>
+                        <div class="code-container">
+                            <pre><code id="svg-code"></code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="png-tab" class="tab-content">
+                        <div class="png-download">
+                            <h3><i class="fas fa-image"></i> PNG尺寸选择</h3>
+                            <div class="png-size-options" id="png-size-options">
+                                <!-- 尺寸选项将通过JavaScript动态生成 -->
+                            </div>
+                            
+                            <div class="custom-size">
+                                <label for="custom-size">自定义尺寸:</label>
+                                <input type="number" id="custom-size" min="16" max="2048" step="1" value="128">
+                                <span>像素</span>
+                            </div>
+                            
+                            <div class="png-preview" id="png-preview">
+                                <!-- 预览图将通过JavaScript动态生成 -->
+                            </div>
+                            
+                            <div class="png-action">
+                                <button id="generate-png"><i class="fas fa-eye"></i> 预览生成</button>
+                                <button id="download-png" disabled><i class="fas fa-download"></i> 下载PNG</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -57,7 +149,11 @@
         </div>
     </footer>
 
+    <script src="js/svg-utils.js"></script>
     <script src="js/svg-generator.js"></script>
+    <script src="js/icons-furniture.js"></script>
+    <script src="js/icons-electronics.js"></script>
+    <script src="js/batch-download.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

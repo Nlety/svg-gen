@@ -58,7 +58,7 @@ header p {
     margin: 0 auto;
 }
 
-.search-box input,
+search-box input,
 .search-box select {
     padding: 10px 15px;
     border: 1px solid #ddd;
@@ -199,10 +199,18 @@ main {
 }
 
 .action-buttons button:nth-child(2) {
-    background-color: var(--accent-color);
+    background-color: #FF9800;
 }
 
 .action-buttons button:nth-child(2):hover {
+    background-color: #F57C00;
+}
+
+.action-buttons button:nth-child(3) {
+    background-color: #2ecc71;
+}
+
+.action-buttons button:nth-child(3):hover {
     background-color: #27ae60;
 }
 
@@ -227,6 +235,408 @@ footer {
     margin-top: 40px;
 }
 
+/* PNG下载区域样式 */
+.png-download {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f5f7fa;
+    border-radius: var(--border-radius);
+    border: 1px dashed #ccc;
+}
+
+.png-download h3 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.png-download h3 i {
+    color: #4CAF50;
+}
+
+.png-size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.png-size-option {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.png-size-option:hover {
+    border-color: var(--primary-color);
+    background-color: #f0f4ff;
+}
+
+.png-size-option.selected {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.png-preview {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 10px;
+    position: relative;
+    border: 1px solid #eee;
+}
+
+.png-preview::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-conic-gradient(#f5f5f5 0% 25%, white 0% 50%) 50% / 20px 20px;
+    border-radius: var(--border-radius);
+    z-index: 0;
+}
+
+.png-preview canvas {
+    position: relative;
+    z-index: 1;
+}
+
+.png-action {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.png-action button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: #FF9800;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.png-action button:hover {
+    background-color: #F57C00;
+}
+
+.png-action button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+.custom-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.custom-size input {
+    width: 80px;
+    padding: 6px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.custom-size span {
+    color: #666;
+    font-size: 14px;
+}
+
+.tab-container {
+    margin-top: 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 15px;
+}
+
+.tab {
+    padding: 8px 16px;
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-bottom: none;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 14px;
+}
+
+.tab.active {
+    background-color: white;
+    border-bottom-color: white;
+    color: var(--primary-color);
+    font-weight: 500;
+    position: relative;
+    top: 1px;
+}
+
+.tab-content {
+    display: none;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 0 4px 4px 4px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* 批量操作样式 */
+.batch-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 12px 20px;
+    margin: 20px 0;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.selection-info {
+    color: var(--dark-color);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.selection-info span {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin: 0 5px;
+}
+
+.batch-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.batch-actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: #f5f7fa;
+    color: var(--dark-color);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.batch-actions button:hover:not(:disabled) {
+    background-color: #e9ecf2;
+}
+
+.batch-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.batch-actions button i {
+    font-size: 14px;
+}
+
+#batch-download-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#batch-download-btn:hover:not(:disabled) {
+    background-color: #3a5cd8;
+}
+
+.batch-download-group {
+    position: relative;
+    display: inline-block;
+}
+
+.batch-download-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    background-color: white;
+    min-width: 160px;
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.batch-download-dropdown a {
+    display: block;
+    color: var(--dark-color);
+    padding: 10px 15px;
+    text-decoration: none;
+    text-align: left;
+    transition: var(--transition);
+}
+
+.batch-download-dropdown a:hover {
+    background-color: #f5f7fa;
+    color: var(--primary-color);
+}
+
+.batch-download-group:hover .batch-download-dropdown {
+    display: block;
+}
+
+/* 批量下载进度条 */
+.progress-container {
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--primary-color);
+    width: 0%;
+    transition: width 0.2s ease;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+}
+
+/* 选中状态图标卡片样式 */
+.icon-card.selected {
+    border: 2px solid var(--primary-color);
+    position: relative;
+}
+
+.icon-card.selected::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--primary-color);
+    color: white;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.selection-checkbox {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+    transition: var(--transition);
+    visibility: hidden;
+}
+
+.icon-card:hover .selection-checkbox {
+    visibility: visible;
+}
+
+.icon-card.selected .selection-checkbox {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* 紧凑型模态框 */
+.compact-modal {
+    max-width: 500px;
+    padding: 20px;
+}
+
+.compact-modal h2 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+.setting-group {
+    margin-bottom: 15px;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.setting-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--border-radius);
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.primary-btn {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    padding: 10px 20px;
+    background-color: #f5f5f5;
+    color: var(--dark-color);
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 500;
+    cursor: pointer;
+}
+
 /* Responsive Styles */
 @media (max-width: 768px) {
     .icons-grid {
@@ -245,4 +655,44 @@ footer {
     .action-buttons {
         flex-direction: column;
     }
+    
+    .png-size-options {
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    }
+    
+    .png-action {
+        flex-direction: column;
+    }
+    
+    .tabs {
+        flex-wrap: wrap;
+    }
+    
+    .batch-toolbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .batch-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* 兼容性提示样式 */
+.svg-compatibility-note {
+    background-color: #f8f9fa;
+    border-left: 4px solid #4a6cfa;
+    padding: 10px 15px;
+    margin: 15px 0;
+    font-size: 14px;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+.svg-compatibility-note i {
+    color: #4a6cfa;
+    margin-right: 8px;
+    font-size: 16px;
 }

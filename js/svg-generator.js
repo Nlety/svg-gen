@@ -217,6 +217,132 @@ const SVGGenerator = {
                 <path d="M25 50h-5M80 50h-5M50 25v-5M50 80v-5" stroke="#FFA000" stroke-width="2" stroke-linecap="round"/>
                 <circle cx="50" cy="50" r="25" fill="none" stroke="#FFA000" stroke-width="2" stroke-dasharray="3,3"/>
             </svg>`
+        },
+        
+        // 新增的APP/UI图标
+        {
+            id: 'phone',
+            title: '手机',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="35" y="20" width="30" height="60" rx="5" ry="5" fill="#E3F2FD" stroke="#1976D2" stroke-width="2.5"/>
+                <rect x="38" y="28" width="24" height="40" rx="1" fill="#1976D2"/>
+                <circle cx="50" cy="75" r="3" fill="#64B5F6"/>
+                <path d="M45 24h10" stroke="#1976D2" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M42 33h16M42 38h16M42 43h16M42 48h16M42 53h10" stroke="#E3F2FD" stroke-width="1" stroke-linecap="round"/>
+                <path d="M50 35v20" stroke="#81C784" stroke-width="1" stroke-dasharray="4,2"/>
+                <path d="M40 45h20" stroke="#81C784" stroke-width="1" stroke-dasharray="4,2"/>
+            </svg>`
+        },
+        {
+            id: 'email',
+            title: '邮箱',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="30" width="60" height="40" rx="4" fill="#FFECB3" stroke="#FFA000" stroke-width="2.5"/>
+                <path d="M20 35l30 20 30-20" fill="none" stroke="#FFA000" stroke-width="2.5"/>
+                <path d="M20 70l20-15M80 70l-20-15" fill="none" stroke="#FFA000" stroke-width="2.5"/>
+                <path d="M30 45h40" stroke="#FFC107" stroke-width="1" stroke-dasharray="2,1"/>
+                <path d="M30 50h40" stroke="#FFC107" stroke-width="1" stroke-dasharray="2,1"/>
+                <path d="M30 55h20" stroke="#FFC107" stroke-width="1" stroke-dasharray="2,1"/>
+                <path d="M25 40l25 15 25-15" fill="none" stroke="#FFA000" stroke-width="1"/>
+                <rect x="40" y="25" width="20" height="10" rx="2" fill="#FFC107" stroke="#FFA000" stroke-width="1.5"/>
+                <path d="M40 30h20" stroke="#FFF9C4" stroke-width="1"/>
+            </svg>`
+        },
+        {
+            id: 'password',
+            title: '密码',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="30" y="45" width="40" height="30" rx="3" fill="#EF9A9A" stroke="#C62828" stroke-width="2"/>
+                <path d="M35 45V35c0-8.28 6.72-15 15-15v0c8.28 0 15 6.72 15 15v10" fill="none" stroke="#C62828" stroke-width="2.5"/>
+                <circle cx="50" cy="60" r="7" fill="#FFCDD2" stroke="#C62828" stroke-width="1.5"/>
+                <path d="M50 56v4M50 60h2" stroke="#C62828" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M40 52h5M55 52h5M40 60h3M57 60h3M40 68h20" stroke="#FFCDD2" stroke-width="1" stroke-linecap="round"/>
+                <path d="M38 45v-8M62 45v-8" stroke="#F44336" stroke-width="1" stroke-dasharray="2,1"/>
+            </svg>`
+        },
+        {
+            id: 'refresh',
+            title: '刷新',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M65 35c-4-4-10-7-17-7v0c-15.46 0-28 12.54-28 28s12.54 28 28 28c13.81 0 25.27-10 27.58-23" fill="none" stroke="#5271FF" stroke-width="3" stroke-linecap="round"/>
+                <path d="M55 35h15v15" fill="none" stroke="#5271FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="48" cy="56" r="20" fill="none" stroke="#5271FF" stroke-width="1" stroke-dasharray="3,2"/>
+                <circle cx="48" cy="56" r="12" fill="#E3F2FD" stroke="#5271FF" stroke-width="1"/>
+                <path d="M48 49v7h5" stroke="#5271FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M72 50c0 1.66-0.13 3.29-0.38 4.89" stroke="#5271FF" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+            id: 'search',
+            title: '搜索',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="45" cy="45" r="20" fill="#E8F5E9" stroke="#388E3C" stroke-width="3"/>
+                <path d="M60 60l15 15" stroke="#388E3C" stroke-width="4" stroke-linecap="round"/>
+                <path d="M45 35v20M35 45h20" stroke="#388E3C" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="45" cy="45" r="15" fill="none" stroke="#81C784" stroke-width="1.5" stroke-dasharray="2,2"/>
+                <path d="M40 40l10 10M40 50l10-10" stroke="#E8F5E9" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M70 70l5 5" stroke="#4CAF50" stroke-width="2" stroke-linecap="round"/>
+            </svg>`
+        },
+        // 重新设计的筛选图标
+        {
+            id: 'filter',
+            title: '筛选',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 30h50l-20 25v25l-10-5V55L25 30z" fill="#E3F2FD" stroke="#1976D2" stroke-width="2.5"/>
+                <path d="M25 35h50M25 40h45M30 45h35M35 50h25M40 55h15M45 60h5" stroke="#64B5F6" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="50" cy="35" r="3" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+                <circle cx="50" cy="65" r="3" fill="#BBDEFB" stroke="#1976D2" stroke-width="1"/>
+                <path d="M47 75v5M53 75v5" stroke="#1976D2" stroke-width="1" stroke-linecap="round"/>
+            </svg>`
+        },
+        {
+            id: 'add',
+            title: '添加',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="30" fill="#A5D6A7" stroke="#388E3C" stroke-width="2.5"/>
+                <path d="M35 50h30M50 35v30" stroke="#388E3C" stroke-width="3" stroke-linecap="round"/>
+                <path d="M50 25v-5M50 80v-5M25 50h-5M80 50h-5" stroke="#4CAF50" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="25" fill="none" stroke="#81C784" stroke-width="1.5" stroke-dasharray="3,2"/>
+                <path d="M38 38l24 24M62 38l-24 24" fill="none" stroke="#E8F5E9" stroke-width="1"/>
+                <path d="M42 50h16M50 42v16" stroke="#E8F5E9" stroke-width="1" stroke-linecap="round"/>
+            </svg>`
+        },
+        // 重新设计的取消筛选图标
+        {
+            id: 'cancel-filter',
+            title: '取消筛选',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 30h50l-20 25v25l-10-5V55L25 30z" fill="#E3F2FD" stroke="#1976D2" stroke-width="2" opacity="0.6"/>
+                <circle cx="50" cy="50" r="35" fill="none" stroke="#F44336" stroke-width="2.5"/>
+                <path d="M35 35l30 30M65 35l-30 30" stroke="#F44336" stroke-width="3" stroke-linecap="round"/>
+                <path d="M30 35h40M40 50h20M45 60h10" stroke="#BBDEFB" stroke-width="1" stroke-linecap="round"/>
+                <path d="M45 70v5" stroke="#BBDEFB" stroke-width="1" stroke-linecap="round"/>
+                <path d="M25 25l50 50M25 75l50-50" stroke="#EF9A9A" stroke-width="1" stroke-dasharray="2,2"/>
+            </svg>`
+        },
+        {
+            id: 'sort-arrows',
+            title: '排序箭头',
+            category: 'app',
+            svg: `<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 20v60" stroke="#5271FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4,2"/>
+                <path d="M35 35l15-15 15 15" fill="#E3F2FD" stroke="#5271FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M35 65l15 15 15-15" fill="#BBDEFB" stroke="#1976D2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="50" cy="20" r="3" fill="#5271FF"/>
+                <circle cx="50" cy="80" r="3" fill="#1976D2"/>
+                <path d="M30 50h40" stroke="#5271FF" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M35 45h30M40 40h20M45 35h10" stroke="#64B5F6" stroke-width="1" stroke-linecap="round"/>
+                <path d="M35 55h30M40 60h20M45 65h10" stroke="#1976D2" stroke-width="1" stroke-linecap="round"/>
+            </svg>`
         }
     ],
     
