@@ -278,6 +278,12 @@ document.addEventListener('DOMContentLoaded', function() {
         const categories = {
             'kitchen': '厨房用品',
             'bathroom': '卫浴用品',
+            'bedding': '床上用品',
+            'menswear': '男装',
+            'womenswear': '女装',
+            'childrenswear': '童装',
+            'footwear': '鞋类',
+            'accessories': '配饰',
             'furniture': '家具',
             'electronics': '电子设备',
             'stationery': '文具',

@@ -130,10 +130,6 @@ const SVGGenerator = {
                 <path d="M20 35l30 15 30-15" fill="none" stroke="#E6B46B" stroke-width="2"/>
                 <path d="M50 50v40" fill="none" stroke="#E6B46B" stroke-width="2"/>
                 <path d="M20 35l30-15 30 15" fill="none" stroke="#C1694F" stroke-width="2"/>
-                <path d="M25 37l25-12 25 12" fill="none" stroke="#FFD39E" stroke-width="1" stroke-dasharray="3,2"/>
-                <path d="M40 40l-10 5M60 40l10 5" fill="none" stroke="#FFD39E" stroke-width="1"/>
-                <path d="M30 55l20 10 20-10" fill="none" stroke="#FFD39E" stroke-width="1" stroke-dasharray="2,2"/>
-                <path d="M30 65l20 10 20-10" fill="none" stroke="#FFD39E" stroke-width="1" stroke-dasharray="2,2"/>
                 <path d="M35 52l5-2.5M60 52l5-2.5" stroke="#C1694F" stroke-width="1" stroke-linecap="round"/>
             </svg>`
         },
