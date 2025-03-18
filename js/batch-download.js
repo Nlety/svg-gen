@@ -209,7 +209,10 @@
                     if (icon) {
                         // 使用SVGUtils优化SVG代码
                         const optimizedSvg = SVGUtils.optimizeSVG(icon.svg);
-                        zip.file(`${icon.id}.svg`, optimizedSvg);
+                        
+                        // 使用图标的显示名称作为文件名，确保唯一性
+                        const fileName = `${icon.id}.svg`;
+                        zip.file(fileName, optimizedSvg);
                     }
                 }
                 
@@ -268,7 +271,10 @@
                     if (icon) {
                         // 将SVG转为PNG并添加到ZIP
                         const pngBlob = await this.convertSvgToPngBlob(icon.svg, size);
-                        zip.file(`${icon.id}_${size}x${size}.png`, pngBlob);
+                        
+                        // 使用唯一的ID和尺寸作为文件名
+                        const fileName = `${icon.id}_${size}x${size}.png`;
+                        zip.file(fileName, pngBlob);
                         
                         // 更新进度
                         processedIcons++;

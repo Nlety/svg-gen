@@ -29,6 +29,34 @@ document.addEventListener('DOMContentLoaded', function() {
     // 初始化页面
     initPage();
     
+    // 初始化类别下拉菜单，按照配置的顺序排序
+    function initCategorySelect() {
+        // 清除现有选项（保留"所有分类"选项）
+        while (categorySelect.options.length > 1) {
+            categorySelect.remove(1);
+        }
+        
+        // 获取所有使用过的类别，并按配置顺序排列
+        const categories = SVGGenerator.getAllCategories(true);
+        
+        // 添加排序后的类别选项
+        categories.forEach(category => {
+            const option = document.createElement('option');
+            option.value = category;
+            option.textContent = getCategoryName(category);
+            categorySelect.appendChild(option);
+        });
+    }
+    
+    // 初始化页面
+    function initPage() {
+        // 初始化类别下拉菜单
+        initCategorySelect();
+        
+        // 展示所有图标（按类别排序）
+        displayIcons(SVGGenerator.getAllIcons(true));
+    }
+    
     // 事件监听
     searchInput.addEventListener('input', filterIcons);
     categorySelect.addEventListener('change', filterIcons);
@@ -59,11 +87,6 @@ document.addEventListener('DOMContentLoaded', function() {
             closeModal();
         }
     });
-    
-    // 初始化页面
-    function initPage() {
-        displayIcons(SVGGenerator.getAllIcons());
-    }
     
     // 初始化PNG尺寸选项
     function initPngSizeOptions() {
@@ -275,6 +298,12 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // 根据分类代码获取分类名称
     function getCategoryName(categoryCode) {
+        // 优先使用CategoryConfig中的显示名称
+        if (typeof CategoryConfig !== 'undefined') {
+            return CategoryConfig.getCategoryDisplayName(categoryCode);
+        }
+        
+        // 备用映射（兼容旧代码）
         const categories = {
             'kitchen': '厨房用品',
             'bathroom': '卫浴用品',
@@ -292,25 +321,13 @@ document.addEventListener('DOMContentLoaded', function() {
         return categories[categoryCode] || categoryCode;
     }
     
-    // 过滤图标
+    // 过滤图标（使用支持排序的搜索函数）
     function filterIcons() {
         const searchTerm = searchInput.value.trim();
         const category = categorySelect.value;
         
-        let filteredIcons = SVGGenerator.getAllIcons();
-        
-        // 先按分类筛选
-        if (category !== 'all') {
-            filteredIcons = filteredIcons.filter(icon => icon.category === category);
-        }
-        
-        // 再按搜索词筛选
-        if (searchTerm) {
-            filteredIcons = filteredIcons.filter(icon => 
-                icon.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                getCategoryName(icon.category).toLowerCase().includes(searchTerm.toLowerCase())
-            );
-        }
+        // 使用带排序功能的搜索函数
+        const filteredIcons = SVGGenerator.searchIcons(searchTerm, category, true);
         
         // 显示筛选后的图标
         displayIcons(filteredIcons);
@@ -421,5 +438,98 @@ document.addEventListener('DOMContentLoaded', function() {
                 downloadIconFontBtn.disabled = false;
             }, 2000);
         }
+    }
+    
+    // 渲染图标到容器
+    function renderIcons(icons) {
+        const container = document.getElementById('icons-container');
+        container.innerHTML = '';
+        
+        if (icons.length === 0) {
+            container.innerHTML = '<div class="no-results">没有找到匹配的图标</div>';
+            return;
+        }
+        
+        icons.forEach(icon => {
+            const iconCard = document.createElement('div');
+            iconCard.className = 'icon-card';
+            iconCard.dataset.id = icon.id; // 使用可能已处理过的唯一ID
+            iconCard.dataset.category = icon.category;
+            
+            const iconPreview = document.createElement('div');
+            iconPreview.className = 'icon-preview';
+            iconPreview.innerHTML = icon.svg;
+            
+            const iconTitle = document.createElement('div');
+            iconTitle.className = 'icon-title';
+            iconTitle.textContent = icon.title; // 显示可能带有序号的标题
+            
+            const iconCategory = document.createElement('div');
+            iconCategory.className = 'icon-category';
+            iconCategory.textContent = getCategoryDisplayName(icon.category);
+            
+            iconCard.appendChild(iconPreview);
+            iconCard.appendChild(iconTitle);
+            iconCard.appendChild(iconCategory);
+            
+            // 为图标卡片添加点击事件
+            iconCard.addEventListener('click', (e) => {
+                if (e.target.closest('.selection-checkbox')) {
+                    return; // 如果点击的是复选框，不触发模态框
+                }
+                
+                if (window.BatchDownload.selectAllMode) {
+                    // 处于批量选择模式，点击选择图标而非打开详情
+                    toggleIconSelection(icon.id);
+                } else {
+                    // 正常模式，打开详情模态框
+                    openIconModal(icon);
+                }
+            });
+            
+            // 添加选择复选框
+            const checkbox = document.createElement('div');
+            checkbox.className = 'selection-checkbox';
+            checkbox.innerHTML = '<i class="far fa-square"></i>';
+            checkbox.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleIconSelection(icon.id);
+            });
+            
+            iconCard.appendChild(checkbox);
+            container.appendChild(iconCard);
+        });
+    }
+    
+    // 打开图标详情模态框，显示SVG详情
+    function openIconModal(icon) {
+        const modal = document.getElementById('icon-modal');
+        const modalPreview = document.getElementById('modal-preview');
+        const svgCode = document.getElementById('svg-code');
+        
+        // 设置模态框内容
+        modalPreview.innerHTML = icon.svg;
+        svgCode.textContent = icon.svg;
+        
+        // 设置当前图标ID以用于下载
+        modal.dataset.iconId = icon.id;
+        
+        // 更新模态框标题
+        document.querySelector('#icon-modal .modal-content').appendChild(
+            createModalTitle(icon.title, getCategoryDisplayName(icon.category))
+        );
+        
+        // 显示模态框
+        modal.style.display = 'block';
+        
+        // 重置当前活动标签为SVG
+        document.querySelector('.tab.active').classList.remove('active');
+        document.querySelector('.tab[data-tab="svg-tab"]').classList.add('active');
+        document.querySelector('.tab-content.active').classList.remove('active');
+        document.getElementById('svg-tab').classList.add('active');
+        
+        // 清空PNG预览区域
+        document.getElementById('png-preview').innerHTML = '';
+        document.getElementById('download-png').disabled = true;
     }
 });
