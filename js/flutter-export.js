@@ -40,6 +40,8 @@ const FlutterExport = {
         'childrenswear': { nameEn: 'Children\'s Clothing', nameZh: '童装' },
         'footwear': { nameEn: 'Footwear', nameZh: '鞋类' },
         'accessories': { nameEn: 'Accessories', nameZh: '配饰' },
+        'jewelry': { nameEn: 'Jewelry', nameZh: '珠宝首饰' },
+        'fashion-accessories': { nameEn: 'Fashion Accessories', nameZh: '时尚配饰' },
         'furniture': { nameEn: 'Furniture', nameZh: '家具' },
         'electronics': { nameEn: 'Electronics', nameZh: '电子设备' },
         'stationery': { nameEn: 'Stationery', nameZh: '文具' },
@@ -58,7 +60,18 @@ const FlutterExport = {
         'food': { nameEn: 'Food', nameZh: '食品' },
         'office-equipment': { nameEn: 'Office Equipment', nameZh: '办公设备' },
         'paper-products': { nameEn: 'Paper Products', nameZh: '纸制品' },
-        'cleaning-tools': { nameEn: 'Cleaning Tools', nameZh: '清洁工具' }
+        'cleaning-tools': { nameEn: 'Cleaning Tools', nameZh: '清洁工具' },
+        'cleaning-agents': { nameEn: 'Cleaning Agents', nameZh: '清洁剂' },
+        'storage-organization': { nameEn: 'Storage & Organization', nameZh: '收纳整理' },
+        'pet-food': { nameEn: 'Pet Food', nameZh: '宠物食品' },
+        'pet-supplies': { nameEn: 'Pet Supplies', nameZh: '宠物用品' },
+        'car-electronics': { nameEn: 'Car Electronics', nameZh: '车载电子' },
+        'car-cleaning': { nameEn: 'Car Cleaning', nameZh: '汽车清洁' },
+        'car-decoration': { nameEn: 'Car Decoration', nameZh: '汽车装饰' },
+        'car-repair': { nameEn: 'Car Repair & Maintenance', nameZh: '汽车维修' },
+        'common-medicines': { nameEn: 'Common Medicines', nameZh: '常用药品' },
+        'medical-devices': { nameEn: 'Medical Devices', nameZh: '医疗器械' },
+        'rehabilitation-care': { nameEn: 'Rehabilitation Care', nameZh: '康复护理' }
     },
 
     /**

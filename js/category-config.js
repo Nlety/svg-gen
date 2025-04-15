@@ -14,6 +14,8 @@ const CategoryConfig = {
         'childrenswear': 60,     // 童装
         'footwear': 70,          // 鞋类
         'accessories': 80,       // 配饰
+        'jewelry': 85,           // 珠宝首饰
+        'fashion-accessories': 86, // 时尚配饰
         'furniture': 90,         // 家具
         'electronics': 1,        // 电子设备
         'stationery': 110,       // 文具
@@ -31,8 +33,19 @@ const CategoryConfig = {
         'haircare-tools': 230,   // 美发工具
         'food': 15,              // 食品
         'office-equipment': 115, // 办公设备
-        'paper-products': 116,    // 纸制品
-        'cleaning-tools': 240    // 清洁工具
+        'paper-products': 116,   // 纸制品
+        'cleaning-tools': 240,   // 清洁工具
+        'cleaning-agents': 245,  // 清洁剂
+        'storage-organization': 250, // 收纳整理
+        'pet-food': 260,         // 宠物食品
+        'pet-supplies': 261,     // 宠物用品
+        'car-electronics': 270,  // 车载电子
+        'car-cleaning': 271,     // 汽车清洁
+        'car-decoration': 272,   // 汽车装饰
+        'car-repair': 273,       // 汽车维修
+        'common-medicines': 280, // 常用药品
+        'medical-devices': 281,  // 医疗器械
+        'rehabilitation-care': 282, // 康复护理
     },
 
     // 类别的显示名称
@@ -45,6 +58,8 @@ const CategoryConfig = {
         'childrenswear': '童装',
         'footwear': '鞋类',
         'accessories': '配饰',
+        'jewelry': '珠宝首饰',
+        'fashion-accessories': '时尚配饰',
         'furniture': '家具',
         'electronics': '电子设备',
         'stationery': '文具',
@@ -63,7 +78,18 @@ const CategoryConfig = {
         'food': '食品',
         'office-equipment': '办公设备',
         'paper-products': '纸制品',
-        'cleaning-tools': '清洁工具'
+        'cleaning-tools': '清洁工具',
+        'cleaning-agents': '清洁剂',
+        'storage-organization': '收纳整理',
+        'pet-food': '宠物食品',
+        'pet-supplies': '宠物用品',
+        'car-electronics': '车载电子',
+        'car-cleaning': '汽车清洁',
+        'car-decoration': '汽车装饰',
+        'car-repair': '汽车维修',
+        'common-medicines': '常用药品',
+        'medical-devices': '医疗器械',
+        'rehabilitation-care': '康复护理'
     },
 
     // 获取所有类别，按照优先级排序
