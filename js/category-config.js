@@ -46,6 +46,8 @@ const CategoryConfig = {
         'common-medicines': 280, // 常用药品
         'medical-devices': 281,  // 医疗器械
         'rehabilitation-care': 282, // 康复护理
+        'books-media': 290,      // 书籍音像
+        'gifts': 295            // 礼品
     },
 
     // 类别的显示名称
@@ -89,7 +91,9 @@ const CategoryConfig = {
         'car-repair': '汽车维修',
         'common-medicines': '常用药品',
         'medical-devices': '医疗器械',
-        'rehabilitation-care': '康复护理'
+        'rehabilitation-care': '康复护理',
+        'books-media': '书籍音像',
+        'gifts': '礼品'
     },
 
     // 获取所有类别，按照优先级排序

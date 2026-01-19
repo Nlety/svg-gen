@@ -71,7 +71,9 @@ const FlutterExport = {
         'car-repair': { nameEn: 'Car Repair & Maintenance', nameZh: '汽车维修' },
         'common-medicines': { nameEn: 'Common Medicines', nameZh: '常用药品' },
         'medical-devices': { nameEn: 'Medical Devices', nameZh: '医疗器械' },
-        'rehabilitation-care': { nameEn: 'Rehabilitation Care', nameZh: '康复护理' }
+        'rehabilitation-care': { nameEn: 'Rehabilitation Care', nameZh: '康复护理' },
+        'books-media': { nameEn: 'Books & Media', nameZh: '书籍音像' },
+        'gifts': { nameEn: 'Gifts', nameZh: '礼品' }
     },
 
     /**
